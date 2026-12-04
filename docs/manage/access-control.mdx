@@ -18,7 +18,7 @@ You never give a role to a person directly. To decide what someone can do, you c
 
 | Role | Use it for |
 | --- | --- |
-| **Admin** | People who administer the organization: its members, billing, service contacts, sign-in, and every category. |
+| **Admin** | People who administer the organization: its members, billing, service contacts, and every category. |
 | **Platform Engineer** | People who run the shared infrastructure, such as environments, deployment pipelines, and container registries. |
 | **Developer** | People who build, test, and deploy in projects. |
 | **Viewer** | People who need read-only access. |
@@ -39,7 +39,6 @@ The table shows the main organization-level permissions. Each role also grants p
 | Delete projects | ✓ | ✓ | | | |
 | Invite and remove members | ✓ | | | | |
 | Manage billing and service contacts | ✓ | | | | |
-| Set up enterprise sign-in | ✓ | | | | |
 | View audit logs | ✓ | | | | |
 | Change access control assignments | ✓ | | | | |
 
@@ -49,7 +48,6 @@ Every organization has one built-in group for each role, with the same name as t
 
 - The person who creates the organization joins the **Admin** group.
 - People you invite join the group you choose in the invitation.
-- People who sign in for the first time with [enterprise sign-in](./enterprise-sign-in.mdx) join the **Viewer** group.
 - The **Admin** group always keeps at least one member. You can't remove its last member.
 
 To change the group a member is in, [remove the member](./invite-users.mdx#remove-a-member) and [invite them again](./invite-users.mdx#send-invitations) with the new group.
@@ -130,4 +128,3 @@ Changes to a member's access take effect the next time they sign in or their ses
 ## Next steps
 
 - [Invite users](./invite-users.mdx)
-- [Set up enterprise sign-in](./enterprise-sign-in.mdx)

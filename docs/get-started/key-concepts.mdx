@@ -1,27 +1,27 @@
 ---
 sidebar_position: 3
-title: Key concepts
+title: Key Concepts
 description: The core concepts of Choreo Cloud, including organizations, users, roles, projects, components, environments, categories, and data planes.
 ---
 
-# Key concepts
+# Key Concepts
 
-Choreo Cloud has a small set of concepts that every category shares. The most important idea is that projects and environments aren't tied to one category. You create them once, and every category uses them.
+Choreo Cloud uses a small set of concepts that every category shares. Projects and environments aren't tied to one category. You create them once, and every category uses them.
 
 ## How the concepts fit together
 
-An organization holds your users, environments, and projects. Projects contain components, and each category adds its own kinds of components to the same projects, under its own names.
+An organization holds your users, environments, and projects. Projects contain components. Each category adds its own kinds of components to the same projects and uses its own names for them. The following outline shows how these concepts relate:
 
 <div className="hierarchy">
 
-- **Organization** The tenant boundary. Everything below belongs to one organization.
-  - **Users** Each user is in a group, and the group's role decides what they can do in every category.
-  - **Environments** Such as Development and Production. Shared by every category.
-  - **Projects** Group the components of one application or domain. Shared by every category, so one project can hold components from several categories.
-    - **Agents** Built and run with Agent Management.
-    - **Integrations** Built and run with Integration.
-    - **APIs** Managed with API Management.
-    - **Applications, identity providers, and more** Managed with Identity and Access Management.
+- **Organization** The organization is the tenant boundary. Everything below belongs to one organization.
+  - **Users** Each user belongs to a group. The group's role decides what the user can do in every category.
+  - **Environments** Environments, such as Development and Production, are shared by every category.
+  - **Projects** A project groups the components of one application or domain. Every category shares projects, so one project can hold components from several categories.
+    - **Agents** You build and run agents with Agent Management.
+    - **Integrations** You build and run integrations with Integration.
+    - **APIs** You manage APIs with API Management.
+    - **Applications, identity providers (IdPs), and more** You manage these with Identity and Access Management.
 
 </div>
 
@@ -31,19 +31,19 @@ An organization is the top-level tenant boundary in Choreo Cloud. Everything els
 
 ## Users and roles
 
-Users are the people who belong to an organization. An administrator adds users by inviting them by email. See [Invite users](../manage/invite-users.mdx).
+Users are the people who belong to an organization. An administrator invites users to the organization by email. See [Invite users](../manage/invite-users.mdx).
 
-Each user is in a group, and each group is granted one of five built-in roles: **Admin**, **Platform Engineer**, **Developer**, **Viewer**, or **API Publisher**. The role decides what they can do across the organization and inside every category. See [Access control](../manage/access-control.mdx).
+Each user is in a group, and each group is granted one of five built-in roles: **Admin**, **Platform Engineer**, **Developer**, **Viewer**, or **API Publisher**. The role decides what the user can do across the organization and in every category. See [Access control](../manage/access-control.mdx).
 
 ## Projects
 
 A project groups the components that make up one application, business domain, or team's work. Projects are shared across categories. You can create a project in any category, and the other categories see and use the same project.
 
-This means one project can bring together different kinds of components. For example, a project can hold an AI agent, the integrations it calls, and the APIs that expose them.
+As a result, one project can bring together different kinds of components. For example, a project can hold an AI agent, the integrations it calls, and the APIs that expose them.
 
 ## Components
 
-A component is a single unit you build, deploy, and run, such as an agent, an integration, or an API. Every component belongs to one project. "Component" is the general term. Each category uses its own, more concrete names for what you create with it:
+A component is a single unit you build, deploy, and run, such as an agent, an integration, or an API. Every component belongs to one project. "Component" is the general term. Each category uses its own, more specific name for the components you create with it:
 
 | Components | Category |
 | --- | --- |
@@ -52,7 +52,7 @@ A component is a single unit you build, deploy, and run, such as an agent, an in
 | APIs | [API Management](https://choreolabs.com/api-platform/docs/) |
 | Applications, identity providers, and more | [Identity and Access Management](https://choreolabs.com/identity-platform/docs/) |
 
-How to build and run each kind of component is covered in that category's documentation.
+Each category's documentation explains how to build and run its components.
 
 ## Environments
 
@@ -64,7 +64,7 @@ Choreo Cloud is one platform made up of categories, such as Agent Management or 
 
 ## Control plane and data plane
 
-Each category separates the **control plane**, where you manage your organization, users, and resources, from the **data plane**, where your components run and your runtime traffic flows. Choreo Labs runs the control plane as SaaS. The data plane can be shared cloud infrastructure or private infrastructure dedicated to you. See [Data planes](../architecture/data-planes.mdx).
+Each category separates the **control plane**, where you manage your organization, users, and resources, from the **data plane**, where your components run and your runtime traffic flows. Choreo Labs runs the control plane as software as a service (SaaS). The data plane can be shared cloud infrastructure or private infrastructure dedicated to you. See [Data planes](../architecture/data-planes.mdx).
 
 ## Next steps
 

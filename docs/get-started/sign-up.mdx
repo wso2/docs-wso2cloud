@@ -1,53 +1,66 @@
 ---
 sidebar_position: 2
-title: Sign up and create your organization
-description: Sign up for Choreo Cloud with Google or GitHub, create your organization, or join an organization you were invited to.
+title: Sign Up and Create Your Organization
+description: Sign up for Choreo Cloud with Google or GitHub and create your organization, or join an organization you're invited to.
 ---
 
-# Sign up and create your organization
+# Sign Up and Create Your Organization
 
-This article shows you how to sign up for Choreo Cloud and create your organization, or join an organization you were invited to. The organization is the top-level tenant that your users and categories belong to. To learn more, see [Organizations](../manage/organizations.mdx).
+To use Choreo Cloud, you need an organization. An organization is the top-level tenant that holds your users and the resources you create in every category. You can create your own organization or join one you're invited to. For details, see [Organizations](../manage/organizations.mdx).
 
 ## Prerequisites
 
 - A Google or GitHub account. You sign in to Choreo Cloud with it.
 
-## Choose your organization name
+## Choose your organization name and handle
 
-Choose your organization name carefully before you start. The organization name and the handle derived from it appear in your default URLs, so pick a name that represents your company or team and that you're happy to keep.
+When you create an organization, you give it a name and a handle. Choose both before you start:
+
+- **Organization name:** How your organization appears in Choreo Cloud. It must be unique.
+- **Organization handle:** A short identifier that appears in your workspace URLs and invitations. It must be unique, and you can't change it later.
+
+The handle must follow these rules:
+
+- It's 3 to 30 characters long.
+- It uses only lowercase letters, numbers, and hyphens. Spaces and other symbols aren't allowed.
+- It starts and ends with a letter or a number.
+
+For example, `acme-corp` is a valid handle, but `Acme Corp` (capital letters and a space) and `-acme` (starts with a hyphen) aren't.
 
 ## Create your account and organization
 
+You create your account and your organization in one flow. You become the organization's first member, in its **Admin** group.
+
+Follow these steps to create your account and organization:
+
 1. Go to the [Choreo Cloud console](https://console.cloud.choreolabs.com).
-2. Select your region, **US** or **EU**. Your organization and its data stay in this region. See [Data residency and regions](../security/data-residency.mdx).
-3. Select **Continue with Google** or **Continue with GitHub**, and sign in. By continuing, you agree to Choreo Labs' Terms of Service and Privacy Policy.
-4. Enter a name for your organization. The name must be unique.
-5. Select **Create**.
+2. In **Data region**, select **United States (US)** or **Europe (EU)**. Your organization and its data stay in this region. For details, see [Data residency and regions](../security/data-residency.mdx).
+3. Click **Continue with Google** or **Continue with GitHub**, and sign in. By continuing, you agree to the [Terms of Service](https://choreolabs.com/cloud/terms-of-use/) and [Privacy Policy](https://choreolabs.com/privacy-policy).
+4. On the **Create Your Organization** page, enter an **Organization Name** and an **Organization Handle**.
+5. Click **Create Organization**.
 
-Your organization is ready, and you're in its **Admin** group. The console home page lists the categories you can open.
+    If another organization already uses the name or handle, or the handle doesn't follow the rules, the page shows what to fix.
 
-You can create one organization for now. You can still join other organizations when you're invited to them.
+Your organization is ready, and your 30-day free trial starts.
 
-## Join an organization you were invited to
+You can create one organization for now.
 
-If someone invited you to their organization, you don't need to create your own.
+## Join an organization you're invited to
+
+If someone invites you to their organization, you don't need to create your own. You join with the Google or GitHub account that uses the invited email address.
+
+Follow these steps to join an organization:
 
 1. Open the invitation email, and accept the invitation.
-2. Sign in to the [Choreo Cloud console](https://console.cloud.choreolabs.com). Select the region of the organization that invited you, then select **Continue with Google** or **Continue with GitHub**, using the exact email address the invitation was sent to.
+2. Go to the [Choreo Cloud console](https://console.cloud.choreolabs.com).
+3. In **Data region**, select the region of the organization that invited you.
+4. Click **Continue with Google** or **Continue with GitHub**, and sign in with the email address that received the invitation.
 
-You join their organization in the group they chose for you.
-
-## Sign in with enterprise sign-in
-
-If your organization has set up [enterprise sign-in](../manage/enterprise-sign-in.mdx), you can sign in with your work account instead of Google or GitHub. You don't need an invitation.
-
-1. Go to the [Choreo Cloud console](https://console.cloud.choreolabs.com), and select your organization's region.
-2. Select **Continue with enterprise sign-in**.
-3. Enter your organization handle, and sign in with your work account.
-
-The first time you sign in this way, you join the organization in the **Viewer** group.
+You join the organization in the group the inviter chose for you.
 
 ## Next steps
+
+Now that you have an organization, you can:
 
 - [Invite users](../manage/invite-users.mdx)
 - [Learn the key concepts](./key-concepts.mdx)
