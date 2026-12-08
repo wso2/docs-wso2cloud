@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: Try the Customer Support Agent sample
+title: Try the Customer Support Agent Sample
 sidebar_label: Try a sample
 description: Deploy the Customer Support Agent sample on Choreo Cloud, with the MCP server and the API that it uses, and see what to consider before an agent goes to production.
 ---
@@ -8,45 +8,48 @@ description: Deploy the Customer Support Agent sample on Choreo Cloud, with the 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# Try the Customer Support Agent sample
+# Try the Customer Support Agent Sample
 
 **Customer Support Agent** is a sample AI agent that answers questions about products, stock availability, and store policies for a demo outdoor gear store.
 
-Deploy it to explore how agents use MCP servers and APIs to access business data, and how Choreo Cloud brings these components together.
+In this tutorial, you'll deploy the sample and chat with the agent. You'll see how an agent uses Model Context Protocol (MCP) servers and APIs to access business data, and how Choreo Cloud brings these components together.
 
-## Try the sample
+## Prerequisites
+
+- A [Choreo Cloud organization](./sign-up.mdx).
+- An LLM provider for Anthropic, OpenAI, Gemini, or Mistral in Agent Management. An LLM provider gives agents governed access to a large language model (LLM). If your organization doesn't have one, the console asks you to create it when you deploy the sample. To create the provider, you need an API key from [Anthropic](https://platform.claude.com/docs/en/get-api-key), [OpenAI](https://developers.openai.com/api/docs/quickstart), [Google AI Studio (Gemini)](https://aistudio.google.com/docs/api-key), or [Mistral](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key).
+
+## About the sample
 
 The sample has three components: an agent, an MCP server that gives the agent its tools, and an API that holds the store's data.
 
-- **Customer Support Agent** is deployed in Choreo Cloud as a managed agent in Agent Management.
-  - An LLM provider for Anthropic, OpenAI, Gemini or Mistral is registered in Choreo Cloud, so the agent accesses the LLM through the AI gateway, where it can be governed by guardrails.
-- **Products MCP server** is defined as an Integration in Choreo Cloud which will expose the product data to be consumed by the agent.
-  - When you deploy the sample, it is added to Agent Management as an MCP proxy, so the agent accesses it through the same gateway.
-- **Products API** is a REST API that will provide product data. Usually this is a third-party system that sits outside Choreo Cloud, which can be exposed within the cloud as a managed API. In this sample, it is a mock API deployed in Integration.
+- **Customer Support Agent** runs in Choreo Cloud as a managed agent in Agent Management.
+  - The agent accesses the LLM through an LLM provider on the AI gateway, where you can apply guardrails.
+- **Products MCP server** is built with Integration and exposes the product data to the agent.
+  - When you deploy the sample, Agent Management adds the MCP server as an MCP proxy, so the agent accesses it through the same gateway.
+- **Products API** is a REST API that provides the product data. Usually, an API like this is a third-party system outside Choreo Cloud that you expose as a managed API. In this sample, it's a mock API deployed in Integration.
 
 <ThemedImage
-  alt="A user chats with the Customer Support Agent in Agent Management. The agent reaches the Products MCP server through an MCP proxy, and the LLM service (Anthropic, OpenAI, Gemini or Mistral) through an LLM provider, both on the AI gateway. The Products MCP server reads the Products API. Both run in Integration."
+  alt="Customer Support Agent sample: the agent reaches the LLM and the Products MCP server through the AI gateway."
   sources={{
     light: useBaseUrl('/img/customer-support-agent-sample-light.svg'),
     dark: useBaseUrl('/img/customer-support-agent-sample-dark.svg'),
   }}
 />
 
-To deploy and try the sample:
+## Deploy and try the sample
 
-1. Ensure you have the following requirements:
-   - A [Choreo Cloud organization](./sign-up.mdx).
-   - An LLM provider for Anthropic, OpenAI, Gemini or Mistral in Agent Management. If your organization doesn't have one, the console asks you to create it during the sample deploy. To create the provider, you need an API key from [Anthropic](https://platform.claude.com/docs/en/get-api-key), [OpenAI](https://developers.openai.com/api/docs/quickstart), [Google AI Studio (Gemini)](https://aistudio.google.com/docs/api-key) or [Mistral](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key).
+You can deploy the sample yourself or ask Choreo Agent to deploy it for you. To deploy and try the sample:
 
-2. In the [Choreo Cloud console](https://console.cloud.choreolabs.com), create a project, or open one that's empty.
+1. In the [Choreo Cloud console](https://console.cloud.choreolabs.com), create a project, or open an empty one.
 
-3. In the **Try a sample** card, deploy the sample in one of two ways:
-   - Select **Deploy sample**, and the console deploys the three components for you.
-   - Select **Ask Choreo Agent to deploy**, and Choreo Agent deploys them, guiding you through each step.
+2. In the **Try a sample** card, deploy the sample in one of these ways:
+   - Click **Deploy sample**. The console deploys the three components for you.
+   - Click **Ask Choreo Agent to deploy**. Choreo Agent deploys the components and guides you through each step.
 
-4. When the deploy is done, open the **Customer Support Agent** in Agent Management.
+3. When the deployment finishes, open **Customer Support Agent** in Agent Management.
 
-5. In **Try It**, ask the agent about the store. For example:
+4. In **Try It**, ask the agent about the store. For example:
    - Which tents do you sell, and how are they different?
    - Is the Summit 2 Tent in stock?
    - What's the warranty on a backpack?
@@ -58,11 +61,15 @@ The sample's source code is available on [GitHub](https://github.com/wso2/cloud-
 
 Before an agent goes to production, consider the following aspects:
 
-- **What the agent can do** should be limited to the models and tools it needs. In Agent Management, you can attach LLM providers and MCP servers to each agent, behind a gateway with access control and rate limits. The LLM provider's key stays in the platform, not in the agent code.
-- **What the agent does** should be visible, because an agent decides its own steps. Agent Management records each run as a trace, with every LLM call, tool call, and MCP request, so when an answer is wrong, you can see the step that went wrong. See [Observability](https://choreolabs.com/agent-platform/docs/cloud/concepts/observability/).
-- **How well the agent performs** needs to be measured, because an answer can look right and still be wrong. Evaluators score the agent's runs on accuracy, safety, reasoning, and tool use, so you can find a drop in quality before your users do. See [Evaluation](https://choreolabs.com/agent-platform/docs/cloud/concepts/evaluation/).
-- **Guardrails** stop the requests and answers that should never pass. You can set them on an LLM provider, so they apply to every agent that uses it, with no change to the agent code. See [Add guardrails to your agent](https://choreolabs.com/agent-platform/docs/cloud/tutorials/govern-the-model/).
-- **The information the agent uses** already sits in your APIs and services. For example, you can build MCP servers in Integration that provide the information agents need, so you don't need to build new services for the agent.
+- **What the agent can do:** Limit the agent to the models and tools it needs. In Agent Management, you attach LLM providers and MCP servers to each agent, behind a gateway with access control and rate limits. The LLM provider's key stays in the platform, not in the agent code.
+- **What the agent does:** An agent decides its own steps, so you need to see them. Agent Management records each run as a trace, with every LLM call, tool call, and MCP request. When an answer is wrong, you can find the step that went wrong. See [Observability](https://choreolabs.com/agent-platform/docs/cloud/concepts/observability/).
+- **How well the agent performs:** An answer can look right and still be wrong, so measure quality. Evaluators score the agent's runs on accuracy, safety, reasoning, and tool use, so you can find a drop in quality before your users do. See [Evaluation](https://choreolabs.com/agent-platform/docs/cloud/concepts/evaluation/).
+- **Guardrails:** Use guardrails to stop requests and answers that should never pass. You can set them on an LLM provider, so they apply to every agent that uses it, with no change to the agent code. See [Add guardrails to your agent](https://choreolabs.com/agent-platform/docs/cloud/tutorials/govern-the-model/).
+- **The information the agent uses:** This information usually already sits in your APIs and services. You can build MCP servers in Integration that expose it to agents, so you don't need to build new services for the agent.
+
+## Summary
+
+You deployed an agent, an MCP server, and an API in one project, and chatted with the agent. The agent reached the LLM and its tools through the AI gateway, where Choreo Cloud governs access.
 
 ## Next steps
 
