@@ -3,6 +3,9 @@
 moves:
   - from: guides/manage-your-subscription
     to: guides/subscriptions-and-billing
+  # Remove when guides/_enterprise-sign-in.mdx is published again.
+  - from: guides/enterprise-sign-in
+    to: guides/access-control
 legacy:
   - from: https://docs.wso2.com/docs/get-started/what-is-choreo-cloud/
     to: ''
@@ -48,8 +51,9 @@ legacy:
     to: reference/glossary
   - from: https://docs.wso2.com/docs/support/
     to: reference/support
-  - from: https://docs.wso2.com/docs/manage/enterprise-sign-in/
-    to: guides/enterprise-sign-in
+  # Restore with guides/_enterprise-sign-in.mdx, which is hidden for now.
+  # - from: https://docs.wso2.com/docs/manage/enterprise-sign-in/
+  #   to: guides/enterprise-sign-in
   - from: https://docs.wso2.com/docs/manage/private-network-access/
     to: guides/private-network-access
   - from: https://docs.wso2.com/docs/
